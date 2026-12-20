@@ -12,6 +12,7 @@ import { messagesRouter } from './routes/messages.js';
 import { channelsRouter } from './routes/channels.js';
 import { friendsRouter } from './routes/friends.js';
 import { uploadRouter } from './routes/upload.js';
+import { padRouter } from './routes/pad.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFound } from './middleware/notFound.js';
 
@@ -105,6 +106,7 @@ app.use('/api/messages', messagesRouter);
 app.use('/api/channels', channelsRouter);
 app.use('/api/friends', friendsRouter);
 app.use('/api/upload', uploadRouter);
+app.use('/api/pad', padRouter);
 
 // Serve built React frontend when client/dist exists (works in both dev & prod on port 5000)
 const clientBuild = path.join(__dirname, '../client/dist');

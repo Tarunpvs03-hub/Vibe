@@ -22,7 +22,7 @@ export const useThemeStore = create(
       },
     }),
     {
-      name: 'relay-theme',
+      name: 'vibe-theme',
       onRehydrateStorage: () => (state) => {
         if (state?.theme) applyTheme(state.theme)
       },

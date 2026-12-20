@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { format, isToday, isYesterday, isSameDay } from 'date-fns'
-import { Hash, ChevronDown, Info, Users, Menu } from 'lucide-react'
+import { Hash, ChevronDown, Info, Users, Menu, NotebookPen } from 'lucide-react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '../../services/api'
 import { useChatStore } from '../../store/chatStore'
@@ -11,6 +11,7 @@ import MessageBubble from './MessageBubble'
 import MessageInput from './MessageInput'
 import TypingIndicator from './TypingIndicator'
 import InfoDrawer from './InfoDrawer'
+import RoomPadDrawer from './RoomPadDrawer'
 import Avatar from '../ui/Avatar'
 import OnlineDot from '../ui/OnlineDot'
 import ImageLightbox from '../ui/ImageLightbox'
@@ -31,6 +32,7 @@ export default function ChatWindow({ conversation }) {
   const messagesEndRef = useRef(null)
   const [showScrollDown, setShowScrollDown] = useState(false)
   const [showInfo, setShowInfo] = useState(false)
+  const [showPad, setShowPad] = useState(false)
   const [lightboxImage, setLightboxImage] = useState(null)
 
   const convKey = `${type}:${id}`
@@ -122,7 +124,24 @@ export default function ChatWindow({ conversation }) {
 
           <div className="ml-auto flex items-center gap-1.5">
             <button
-              onClick={() => setShowInfo((p) => !p)}
+              onClick={() => {
+                setShowPad((p) => !p)
+                setShowInfo(false)
+              }}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                showPad
+                  ? 'bg-[var(--primary-soft)] border-[var(--primary)]/25 text-[var(--primary-text)]'
+                  : 'bg-alt border-theme text-muted hover:text-main'
+              }`}
+            >
+              <NotebookPen size={14} />
+              <span className="hidden sm:inline">Live Pad</span>
+            </button>
+            <button
+              onClick={() => {
+                setShowInfo((p) => !p)
+                setShowPad(false)
+              }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                 showInfo
                   ? 'bg-[var(--primary-soft)] border-[var(--primary)]/25 text-[var(--primary-text)]'
@@ -239,6 +258,13 @@ export default function ChatWindow({ conversation }) {
       </div>
 
       <AnimatePresence>
+        {showPad && (
+          <RoomPadDrawer
+            conversation={conversation}
+            onClose={() => setShowPad(false)}
+            onShareToChat={sendMessage}
+          />
+        )}
         {showInfo && (
           <InfoDrawer
             conversation={conversation}

@@ -44,7 +44,7 @@ export default function RegisterPage() {
     )
 
     if (result.success) {
-      toast.success('Account created! Welcome to Relay')
+      toast.success('Account created! Welcome to Vibe')
       navigate('/app')
     } else {
       setFieldErrors(result.fieldErrors || {})
@@ -67,7 +67,7 @@ export default function RegisterPage() {
             <BrandLogo size={44} />
             <h1 className="font-display text-2xl font-bold tracking-tight">Create your account</h1>
           </Link>
-          <p className="text-sm text-muted mt-1">Join Relay and start chatting in seconds</p>
+          <p className="text-sm text-muted mt-1">Join Vibe and start collaborating in seconds</p>
         </div>
 
         {serverError && (

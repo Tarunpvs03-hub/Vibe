@@ -5,6 +5,7 @@ async function seed() {
   console.log('🌱 Seeding database...');
 
   // Clean up
+  await prisma.roomPad.deleteMany();
   await prisma.channelMessage.deleteMany();
   await prisma.message.deleteMany();
   await prisma.channelMember.deleteMany();
@@ -119,10 +120,28 @@ async function seed() {
       { channelId: generalChannel.id, senderId: alex.id, content: 'Hey everyone! Welcome to Vibe 🎉' },
       { channelId: generalChannel.id, senderId: sarah.id, content: 'This looks amazing! Love the UI 🔥' },
       { channelId: generalChannel.id, senderId: mike.id, content: 'Socket.io real-time is so smooth here' },
-      { channelId: devChannel.id, senderId: alex.id, content: 'Prisma + PostgreSQL combo is 🔥' },
-      { channelId: devChannel.id, senderId: mike.id, content: 'Agreed! The schema is super clean' },
-      { channelId: designChannel.id, senderId: sarah.id, content: 'Glassmorphism UI for the win ✨' },
+      { channelId: devChannel.id, senderId: alex.id, content: 'Prisma + PostgreSQL combo is 🔥\n```js\nconst pad = await prisma.roomPad.upsert({\n  where: { roomKey },\n  update: { content },\n  create: { roomKey, content },\n});\n```' },
+      { channelId: devChannel.id, senderId: mike.id, content: 'Agreed! Check out the **Live Pad** button in the top-right to co-edit sprint notes.' },
+      { channelId: designChannel.id, senderId: sarah.id, content: 'Updated the Obsidian & Teal workspace palette ✨' },
     ],
+  });
+
+  // Seed collaborative Room Pad for #general
+  await prisma.roomPad.create({
+    data: {
+      roomKey: `channel:${generalChannel.id}`,
+      updatedById: alex.id,
+      updatedByName: 'Alex Chen',
+      content: [
+        '# 🚀 Sprint Notes — #general',
+        '',
+        '- [x] Real-time Socket.io channels & DMs',
+        '- [x] Code snippet blocks with 1-click copy',
+        '- [ ] Co-edit this Live Pad — changes sync in real time!',
+        '',
+        'Tip: Click "Share to Chat" below to drop a snapshot into the feed.',
+      ].join('\n'),
+    },
   });
 
   // Seed DMs

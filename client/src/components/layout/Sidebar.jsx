@@ -142,7 +142,7 @@ export default function Sidebar({ onProfileClick, onOpenQuickSwitcher }) {
         <div className="flex items-center gap-2.5">
           <BrandLogo size={30} />
           <div>
-            <h1 className="font-display font-bold text-sm leading-tight">Relay</h1>
+            <h1 className="font-display font-bold text-sm leading-tight">Vibe</h1>
             <p className="text-[11px] flex items-center gap-1.5 text-muted">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${

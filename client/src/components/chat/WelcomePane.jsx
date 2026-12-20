@@ -23,7 +23,7 @@ export default function WelcomePane({ onOpenQuickSwitcher }) {
             <Menu size={18} />
           </button>
           <BrandLogo size={26} />
-          <span className="font-display font-bold text-sm">Relay</span>
+          <span className="font-display font-bold text-sm">Vibe</span>
         </div>
         <div className="ml-auto md:hidden">
           <ThemeToggle />

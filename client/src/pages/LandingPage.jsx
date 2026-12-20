@@ -9,9 +9,10 @@ import {
   Image as ImageIcon,
   Users,
   Send,
-  CheckCheck,
   Search,
   Sparkles,
+  FileCode2,
+  NotebookPen,
 } from 'lucide-react'
 import BrandLogo from '../components/ui/BrandLogo'
 import ThemeToggle from '../components/ui/ThemeToggle'
@@ -83,22 +84,22 @@ const initialThreads = {
 
 const features = [
   {
+    icon: NotebookPen,
+    title: 'Live Collaborative Room Pad',
+    desc: 'Every channel and DM includes a shared real-time notes & sprint pad synced instantly over Socket.io.',
+    tint: 'bg-teal-500/10 text-teal-600 dark:text-teal-400',
+  },
+  {
+    icon: FileCode2,
+    title: 'Code Blocks & Workspace Feed',
+    desc: 'Drop syntax-framed code snippets with one-click copy inside clean, left-aligned team channels.',
+    tint: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
+  },
+  {
     icon: Zap,
     title: 'Instant WebSocket Messaging',
-    desc: 'Real-time direct messages and group channels powered by Socket.io with live typing states and read receipts.',
-    tint: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
-  },
-  {
-    icon: Users,
-    title: 'Friends & Social Graph',
-    desc: 'Send, accept, or decline friend requests with live notifications and online presence indicators.',
+    desc: 'Real-time direct messages and topic channels powered by Socket.io with live typing and presence.',
     tint: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-  },
-  {
-    icon: Hash,
-    title: 'Public & Private Channels',
-    desc: 'Create topic rooms, browse the public channel directory, and view role-based channel members.',
-    tint: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
   },
   {
     icon: ImageIcon,
@@ -164,7 +165,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <BrandLogo size={32} />
-            <span className="font-display font-bold text-lg tracking-tight">Relay</span>
+            <span className="font-display font-bold text-lg tracking-tight">Vibe</span>
           </Link>
 
           <div className="flex items-center gap-2.5">
@@ -241,7 +242,7 @@ export default function LandingPage() {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <BrandLogo size={24} />
-                    <span className="font-display font-bold text-sm">Relay</span>
+                    <span className="font-display font-bold text-sm">Vibe</span>
                   </div>
                   <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                     Live Preview
@@ -329,41 +330,65 @@ export default function LandingPage() {
                 <span className="text-xs text-muted">{activeThread.meta}</span>
               </div>
 
-              <div className="flex-1 p-5 space-y-4 overflow-y-auto max-h-[250px]">
-                {activeThread.messages.map((m) => (
-                  <div
-                    key={m.id}
-                    className={`flex items-end gap-2.5 ${m.own ? 'flex-row-reverse' : ''}`}
-                  >
-                    {!m.own && (
+              <div className="flex-1 p-5 space-y-3 overflow-y-auto max-h-[250px]">
+                {activeThread.messages.map((m) =>
+                  activeThread.kind === 'channel' ? (
+                    <div key={m.id} className="flex items-start gap-3 rounded-xl px-2.5 py-2 hover:bg-surface/70 transition-colors">
                       <img
-                        src={m.avatar}
+                        src={
+                          m.avatar ||
+                          'https://api.dicebear.com/7.x/avataaars/svg?seed=you'
+                        }
                         alt={m.author}
-                        className="w-7 h-7 rounded-full border border-theme flex-shrink-0"
+                        className="w-8 h-8 rounded-lg border border-theme flex-shrink-0 mt-0.5"
                       />
-                    )}
-                    <div className={`max-w-[78%] ${m.own ? 'text-right' : ''}`}>
-                      <div
-                        className={`flex items-baseline gap-2 mb-1 ${
-                          m.own ? 'justify-end' : ''
-                        }`}
-                      >
-                        {!m.own && (
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline gap-2">
                           <span className="text-xs font-semibold text-main">{m.author}</span>
-                        )}
-                        <span className="text-[11px] text-subtle">{m.time}</span>
-                        {m.own && <CheckCheck size={12} className="text-[var(--primary)]" />}
-                      </div>
-                      <div
-                        className={`inline-block px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${
-                          m.own ? 'bubble-own rounded-br-sm' : 'bubble-peer rounded-bl-sm'
-                        }`}
-                      >
-                        {m.text}
+                          <span className="text-[11px] text-subtle">{m.time}</span>
+                        </div>
+                        <p className="text-sm text-main/90 leading-relaxed mt-0.5">{m.text}</p>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ) : (
+                    <div
+                      key={m.id}
+                      className={`flex items-end gap-2.5 ${m.own ? 'flex-row-reverse' : ''}`}
+                    >
+                      {!m.own && (
+                        <img
+                          src={m.avatar}
+                          alt={m.author}
+                          className="w-7 h-7 rounded-full border border-theme flex-shrink-0"
+                        />
+                      )}
+                      <div className={`max-w-[78%] ${m.own ? 'text-right' : ''}`}>
+                        <div
+                          className={`flex items-baseline gap-2 mb-1 ${
+                            m.own ? 'justify-end' : ''
+                          }`}
+                        >
+                          {!m.own && (
+                            <span className="text-xs font-semibold text-main">{m.author}</span>
+                          )}
+                          <span className="text-[11px] text-subtle">{m.time}</span>
+                          {m.own && (
+                            <span className="text-[10px] font-medium text-[var(--primary)]">
+                              Seen
+                            </span>
+                          )}
+                        </div>
+                        <div
+                          className={`inline-block px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${
+                            m.own ? 'bubble-own rounded-br-sm' : 'bubble-peer rounded-bl-sm'
+                          }`}
+                        >
+                          {m.text}
+                        </div>
+                      </div>
+                    </div>
+                  )
+                )}
               </div>
 
               <form onSubmit={sendPreviewMessage} className="p-3.5 border-t border-theme bg-surface">
@@ -419,7 +444,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="border-t border-theme py-7 px-5 sm:px-8 text-center text-xs text-muted">
-        Relay · Real-Time Messaging App · React + Node.js + PostgreSQL + Prisma + Socket.io
+        Vibe · Real-Time Workspace & Messaging App · React + Node.js + PostgreSQL + Prisma + Socket.io
       </footer>
     </div>
   )

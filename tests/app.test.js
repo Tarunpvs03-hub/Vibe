@@ -98,6 +98,7 @@ describe('Vibe API & Production Server', () => {
       ['GET', '/api/channels'],
       ['GET', '/api/friends'],
       ['GET', '/api/messages/00000000-0000-0000-0000-000000000000'],
+      ['GET', '/api/pad/channel/00000000-0000-0000-0000-000000000000'],
     ];
 
     for (const [method, path] of endpoints) {
@@ -136,5 +137,39 @@ describe('Vibe API & Production Server', () => {
         resolve();
       });
     });
+  });
+
+  it('PUT /api/pad rejects unknown user token with 401 and validates params when authenticated', async () => {
+    const { accessToken } = generateTokens('11111111-1111-1111-1111-111111111111');
+    const unauthRes = await fetch(`${baseUrl}/api/pad/invalid/not-a-uuid`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify({ content: 'hello' }),
+    });
+    assert.equal(unauthRes.status, 401);
+
+    const loginRes = await fetch(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'alex@vibe.app', password: 'password123' }),
+    });
+    if (loginRes.status === 200) {
+      const { accessToken: realToken } = await loginRes.json();
+      const badRes = await fetch(`${baseUrl}/api/pad/invalid/not-a-uuid`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${realToken}`,
+        },
+        body: JSON.stringify({ content: 'hello' }),
+      });
+      assert.equal(badRes.status, 400);
+      const badBody = await badRes.json();
+      assert.ok(Array.isArray(badBody.details));
+      assert.ok(badBody.details.length >= 2);
+    }
   });
 });

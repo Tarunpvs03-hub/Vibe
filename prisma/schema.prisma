@@ -136,6 +136,18 @@ model RefreshToken {
   @@map("refresh_tokens")
 }
 
+model RoomPad {
+  id            String   @id @default(uuid())
+  roomKey       String   @unique
+  content       String   @default("")
+  updatedById   String?
+  updatedByName String?
+  updatedAt     DateTime @updatedAt
+  createdAt     DateTime @default(now())
+
+  @@map("room_pads")
+}
+
 enum MessageType {
   TEXT
   IMAGE

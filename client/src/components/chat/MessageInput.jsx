@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useEffect, lazy, Suspense } from 'react'
 import TextareaAutosize from 'react-textarea-autosize'
-import { Send, Smile, Image, X } from 'lucide-react'
+import { Send, Smile, Image, X, Code2 } from 'lucide-react'
 import { useSocketStore } from '../../store/socketStore'
 import { useThemeStore } from '../../store/themeStore'
 import api from '../../services/api'
@@ -245,6 +245,22 @@ export default function MessageInput({
           maxRows={6}
           className="flex-1 bg-transparent resize-none text-sm text-main placeholder:text-subtle focus:outline-none py-1.5 leading-relaxed"
         />
+
+        <button
+          type="button"
+          onClick={() => {
+            setText((prev) =>
+              prev.trim()
+                ? `${prev}\n\`\`\`js\n\n\`\`\``
+                : '```js\n// paste or write code here\n```'
+            )
+            emitTyping()
+          }}
+          title="Insert code snippet"
+          className="p-2 text-muted hover:text-[var(--primary)] transition-colors flex-shrink-0 rounded-xl hover:bg-surface cursor-pointer"
+        >
+          <Code2 size={18} />
+        </button>
 
         <button
           type="button"

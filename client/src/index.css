@@ -11,10 +11,10 @@
     --text-main: #0f172a;
     --text-muted: #64748b;
     --text-subtle: #94a3b8;
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --primary-soft: #eef2ff;
-    --primary-text: #4338ca;
+    --primary: #0d9488;
+    --primary-hover: #0f766e;
+    --primary-soft: #f0fdfa;
+    --primary-text: #0f766e;
     --bubble-peer: #ffffff;
     --bubble-peer-border: #e2e8f0;
     --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -23,24 +23,24 @@
   }
 
   html.dark {
-    --bg-page: #0b0f17;
-    --bg-surface: #111827;
-    --bg-alt: #1f2937;
-    --bg-hover: #283548;
-    --border-color: #1f2937;
-    --border-strong: #374151;
-    --text-main: #f9fafb;
-    --text-muted: #9ca3af;
-    --text-subtle: #6b7280;
-    --primary: #6366f1;
-    --primary-hover: #4f46e5;
-    --primary-soft: rgba(99, 102, 241, 0.14);
-    --primary-text: #a5b4fc;
-    --bubble-peer: #1f2937;
-    --bubble-peer-border: #374151;
-    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 16px 36px -8px rgba(0, 0, 0, 0.55);
-    --scroll-thumb: #374151;
+    --bg-page: #090d16;
+    --bg-surface: #0f1624;
+    --bg-alt: #162033;
+    --bg-hover: #1e293b;
+    --border-color: #1e293b;
+    --border-strong: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+    --primary: #14b8a6;
+    --primary-hover: #0d9488;
+    --primary-soft: rgba(20, 184, 166, 0.14);
+    --primary-text: #5eead4;
+    --bubble-peer: #162033;
+    --bubble-peer-border: #263449;
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 16px 36px -8px rgba(0, 0, 0, 0.6);
+    --scroll-thumb: #334155;
   }
 
   * {
@@ -103,17 +103,17 @@
   }
 
   .btn-indigo {
-    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
     color: #ffffff;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.28);
     transition: all 0.15s ease;
   }
 
   .btn-indigo:hover {
-    background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
     transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.36);
   }
 
   .btn-indigo:active {
@@ -121,9 +121,9 @@
   }
 
   .bubble-own {
-    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22);
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.22);
   }
 
   .bubble-peer {

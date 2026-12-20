@@ -108,6 +108,27 @@ export const initializeSocket = (io) => {
       if (channelId) socket.join(`channel:${channelId}`);
     });
 
+    // Live Room Pad editing indicator
+    socket.on('pad:typing', ({ type, targetId }) => {
+      if (!type || !targetId) return;
+      const editorName = socket.user.displayName || socket.user.username;
+      if (type === 'channel') {
+        socket.to(`channel:${targetId}`).emit('pad:typing', {
+          type,
+          targetId,
+          editorId: userId,
+          editorName,
+        });
+      } else if (type === 'dm') {
+        io.to(`user:${targetId}`).emit('pad:typing', {
+          type,
+          targetId: userId,
+          editorId: userId,
+          editorName,
+        });
+      }
+    });
+
     // Disconnect
     socket.on('disconnect', async () => {
       console.log(`🔌 User disconnected: ${socket.user.username}`);

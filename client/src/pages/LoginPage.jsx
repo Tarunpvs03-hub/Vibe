@@ -54,7 +54,7 @@ export default function LoginPage() {
         <div className="text-center mb-6">
           <Link to="/" className="inline-flex flex-col items-center gap-2.5">
             <BrandLogo size={44} />
-            <h1 className="font-display text-2xl font-bold tracking-tight">Welcome back to Relay</h1>
+            <h1 className="font-display text-2xl font-bold tracking-tight">Welcome back to Vibe</h1>
           </Link>
           <p className="text-sm text-muted mt-1">Sign in to your messaging workspace</p>
         </div>
